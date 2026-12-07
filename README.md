@@ -78,6 +78,7 @@ Use this table for **first-pass filtering**. The detailed project notes below ad
 | TensorZero | [tensorzero/tensorzero](https://github.com/tensorzero/tensorzero) | Rust | Apache-2.0 | Teams that want an LLM gateway tied to observability, evaluation, optimization, and experimentation. | Rust gateway, model access layer, feedback/evaluation loop, experimentation-oriented LLMOps platform. | Broader platform than a standalone proxy; teams should confirm they want the surrounding LLMOps workflow, not only request routing. |
 | CoderPlan | [coderplan.ai](https://coderplan.ai) | — | Proprietary | Developers who want a managed LLM API gateway for Claude Code, Cursor, Codex CLI, and Gemini CLI without self-hosting. | OpenAI-compatible API, pay-per-use, Claude/GPT/Gemini/DeepSeek models, Hong Kong/Singapore edge nodes, free credits for new users. | Hosted service (not open-source); best fit for developers who want zero-config API access rather than self-hosted gateway infrastructure. |
 | FerryAPI | [ferryapi.io](https://www.ferryapi.io/) | — | Proprietary | Developers and teams that want a managed OpenAI-compatible gateway for production apps. | OpenAI-compatible API, public docs, prepaid usage-based billing, developer API key management, and lower-cost model access positioning. | Hosted service (not open-source); teams should validate pricing, provider behavior, data handling, and service terms before adoption. |
+| Kunavo | [kunavo.com](https://kunavo.com) | — | Proprietary | Developers who want hosted text and media model access with a shared prepaid balance. | OpenAI-compatible chat API, asynchronous image/video/music tasks, public integration examples, and a per-key usage API. | Paid hosted service with no self-hostable gateway source; model availability, endpoint parameters and data handling need review for each workload. |
 
 <a id="projects"></a>
 
@@ -751,6 +752,27 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Proprietary hosted service rather than an open-source repository, so teams cannot self-host or audit source code from this listing.
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
+
+#### Kunavo
+
+- Website/docs: [kunavo.com/docs](https://kunavo.com/docs)
+- GitHub client examples: [cooldk/kunavo-examples](https://github.com/cooldk/kunavo-examples)
+- Language: Not applicable for the hosted service
+- License: Proprietary hosted service; client examples are MIT
+
+Kunavo is a hosted AI API gateway with OpenAI-compatible chat requests and separate image, video and music task endpoints. Requests use a Kunavo API key and a prepaid account balance.
+
+**Pros**
+
+- Public SDK examples and documentation for text and asynchronous media requests.
+- A read-only usage endpoint returns the calling key's aggregated spend, with day/hour and model breakdowns.
+- Useful alongside the other managed options when an application needs media task polling as well as chat access.
+
+**Cons**
+
+- Paid proprietary service: the public client examples do not provide self-hostable gateway source.
+- Supported models, input capabilities and prices can change; check the current catalog and endpoint documentation before requests.
+- Teams must assess service terms and data handling; this listing does not establish latency, availability or model-quality guarantees.
 
 <a id="choosing-a-gateway"></a>
 
