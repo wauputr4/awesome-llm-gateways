@@ -78,6 +78,7 @@ Use this table for **first-pass filtering**. The detailed project notes below ad
 | TensorZero | [tensorzero/tensorzero](https://github.com/tensorzero/tensorzero) | Rust | Apache-2.0 | Teams that want an LLM gateway tied to observability, evaluation, optimization, and experimentation. | Rust gateway, model access layer, feedback/evaluation loop, experimentation-oriented LLMOps platform. | Broader platform than a standalone proxy; teams should confirm they want the surrounding LLMOps workflow, not only request routing. |
 | CoderPlan | [coderplan.ai](https://coderplan.ai) | — | Proprietary | Developers who want a managed LLM API gateway for Claude Code, Cursor, Codex CLI, and Gemini CLI without self-hosting. | OpenAI-compatible API, pay-per-use, Claude/GPT/Gemini/DeepSeek models, Hong Kong/Singapore edge nodes, free credits for new users. | Hosted service (not open-source); best fit for developers who want zero-config API access rather than self-hosted gateway infrastructure. |
 | FerryAPI | [ferryapi.io](https://www.ferryapi.io/) | — | Proprietary | Developers and teams that want a managed OpenAI-compatible gateway for production apps. | OpenAI-compatible API, public docs, prepaid usage-based billing, developer API key management, and lower-cost model access positioning. | Hosted service (not open-source); teams should validate pricing, provider behavior, data handling, and service terms before adoption. |
+| Vitrie | [vitrie.com.tr](https://vitrie.com.tr) | — | Proprietary | Developers who want a hosted gateway with one base URL and one key for Claude Code, Cursor, Cline, OpenCode and the OpenAI and Anthropic SDKs. | OpenAI-compatible and Anthropic-compatible endpoints, Claude/GPT/DeepSeek/Qwen models, pay as you go with no subscription, free models and a daily free reward, public model list and status page. | Hosted service (not open-source); validate model availability, pricing and service terms before adoption. |
 
 <a id="projects"></a>
 
@@ -752,6 +753,25 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
 
+#### Vitrie
+
+- Website: [vitrie.com.tr](https://vitrie.com.tr)
+- Language: Not applicable for the hosted service
+- License: Proprietary
+
+Vitrie is a hosted API with OpenAI-compatible and Anthropic-compatible endpoints. It gives Claude Code, Cursor, Cline, OpenCode and the OpenAI and Anthropic SDKs one base URL and one key for Claude, GPT, DeepSeek and Qwen models, with pay-as-you-go billing.
+
+**Pros**
+
+- OpenAI-compatible and Anthropic-compatible endpoints, so common coding tools and SDKs work by changing the base URL and key.
+- Pay as you go with no subscription, plus free models and a daily free reward for trying it.
+- A public model list page and a status page.
+
+**Cons**
+
+- Proprietary hosted service rather than an open-source repository, so it cannot be self-hosted or audited from this listing.
+- Model availability, pricing and service terms should be validated directly before production adoption.
+
 <a id="choosing-a-gateway"></a>
 
 ## 🧭 Choosing a Gateway
@@ -791,6 +811,7 @@ These are **starting points**, not final recommendations. Validate each candidat
 | Gateway traffic connected to evaluation and experimentation loops | TensorZero |
 | Managed coding-tool gateway without self-hosting | CoderPlan |
 | Managed OpenAI-compatible gateway for production apps | FerryAPI |
+| Managed gateway with OpenAI-compatible and Anthropic-compatible endpoints for coding tools and SDKs | Vitrie |
 
 <a id="evaluation-criteria"></a>
 
