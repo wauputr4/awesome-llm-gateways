@@ -78,6 +78,7 @@ Use this table for **first-pass filtering**. The detailed project notes below ad
 | TensorZero | [tensorzero/tensorzero](https://github.com/tensorzero/tensorzero) | Rust | Apache-2.0 | Teams that want an LLM gateway tied to observability, evaluation, optimization, and experimentation. | Rust gateway, model access layer, feedback/evaluation loop, experimentation-oriented LLMOps platform. | Broader platform than a standalone proxy; teams should confirm they want the surrounding LLMOps workflow, not only request routing. |
 | CoderPlan | [coderplan.ai](https://coderplan.ai) | — | Proprietary | Developers who want a managed LLM API gateway for Claude Code, Cursor, Codex CLI, and Gemini CLI without self-hosting. | OpenAI-compatible API, pay-per-use, Claude/GPT/Gemini/DeepSeek models, Hong Kong/Singapore edge nodes, free credits for new users. | Hosted service (not open-source); best fit for developers who want zero-config API access rather than self-hosted gateway infrastructure. |
 | FerryAPI | [ferryapi.io](https://www.ferryapi.io/) | — | Proprietary | Developers and teams that want a managed OpenAI-compatible gateway for production apps. | OpenAI-compatible API, public docs, prepaid usage-based billing, developer API key management, and lower-cost model access positioning. | Hosted service (not open-source); teams should validate pricing, provider behavior, data handling, and service terms before adoption. |
+| MixAI | [imixai.xyz](https://imixai.xyz/) | — | Hosted service | Developers testing one client across GPT, Claude, and Gemini models. | Public model catalog with per-model request formats and pricing groups. | Supported request formats vary by model. Check account access separately. |
 
 <a id="projects"></a>
 
@@ -751,6 +752,25 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Proprietary hosted service rather than an open-source repository, so teams cannot self-host or audit source code from this listing.
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
+
+#### MixAI
+
+- Website: [imixai.xyz](https://imixai.xyz/)
+- [Model catalog](https://imixai.xyz/api/pricing) and [pricing](https://imixai.xyz/pricing)
+- Language: Not applicable to the hosted endpoint
+- License: Service access only for this listing
+
+MixAI is a hosted gateway for model testing and integration. Like FerryAPI, it provides an OpenAI-compatible endpoint. Developers can inspect the catalog before switching models to see which ones accept Chat Completions, Anthropic Messages, or Gemini requests.
+
+**Pros**
+
+- The catalog is readable without an API key and can be filtered by request format.
+- A client can reuse the same chat endpoint across compatible model families.
+
+**Cons**
+
+- The catalog does not establish feature parity or account-specific access. Test any required parameters with the selected model.
+- The hosted endpoint depends on an external operator and does not provide local deployment.
 
 <a id="choosing-a-gateway"></a>
 
