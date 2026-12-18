@@ -65,6 +65,7 @@ Use this table for **first-pass filtering**. The detailed project notes below ad
 | pLLM | [andreimerfu/pllm](https://github.com/andreimerfu/pllm) | Go | MIT | Teams that want a Go OpenAI-compatible gateway with route-based model orchestration, failover, and Kubernetes deployment options. | Virtual model routes, priority/latency/weighted/random routing, automatic failover, multi-key load balancing, caching, budgets, Prometheus metrics, OpenTelemetry, Docker, and Helm support. | Newer project with ambitious production claims; teams should validate provider adapters, dashboard/admin APIs, and Redis-backed routing behavior against real traffic. |
 | New API | [QuantumNous/new-api](https://github.com/QuantumNous/new-api) | Go | AGPL-3.0 | Teams that need a self-hosted AI model hub for key management, quota controls, and cross-format gateway APIs. | OpenAI-compatible, Claude-compatible, Gemini-compatible, Responses, realtime, image/audio/embedding/rerank interfaces, weighted routing, retries, user-level rate limits, Docker, and web UI. | AGPL licensing must be reviewed for hosted/commercial deployments; broad model and billing surface adds more operational policy decisions than a minimal proxy. |
 | One API | [songquanpeng/one-api](https://github.com/songquanpeng/one-api) | JavaScript / Go | MIT | Teams that want a self-hosted OpenAI-format API management and key redistribution gateway with broad provider channels. | OpenAI-format access to many providers, channel management, load balancing, token quotas, user groups, model mapping, retries, Docker images, web UI, and multi-node deployment guidance. | GitHub language metadata is frontend-heavy; default credentials and public-service compliance warnings require careful deployment hardening, and format conversion is centered on OpenAI-style APIs. |
+| AI Panel | [ai-dashboad/ai-panel](https://github.com/ai-dashboad/ai-panel) | Go / React | MIT | Teams that want a self-hosted AI API gateway and token relay with prepaid customer billing. | OpenAI- and Anthropic-compatible APIs with cross-protocol conversion, multi-key upstream pools with automatic failover, per-model/group/customer rate billing with prepaid balance holds, RPM/TPM limits, Docker deployment, and web console. | Smaller community than One API or New API; upstream provider keys are supplied by the operator. |
 | Squirrel | [mylxsw/llm-gateway](https://github.com/mylxsw/llm-gateway) | Python | MIT* | Teams that want a Python/FastAPI LLM gateway with a dashboard, protocol conversion, and cost-aware routing. | OpenAI, OpenAI Responses, and Anthropic-compatible APIs, rule-based routing, cost/priority/weight load balancing, retries, failover, request logging, cost analytics, Docker, SQLite/PostgreSQL, and Next.js dashboard. | GitHub license metadata is not populated even though the README badge says MIT; newer project with dashboard and storage dependencies, so teams should validate data retention, auth, and production hardening. |
 | LM-Proxy | [Nayjest/lm-proxy](https://github.com/Nayjest/lm-proxy) | Python | MIT | Developers that want a small OpenAI-compatible Python/FastAPI proxy usable as a library or standalone service. | Provider-agnostic OpenAI-format endpoint, model-pattern routing, streaming, virtual API keys, group access controls, TOML/YAML/JSON/Python config, and Google/Anthropic/OpenAI/local inference support. | Smaller project and narrower operational surface than full LLM gateway platforms; advanced governance, dashboards, and production hardening need surrounding tooling or custom extensions. |
 | LLM API Key Proxy | [Mirrowel/LLM-API-Key-Proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy) | Python | Unknown | Teams that want an OpenAI/Anthropic-compatible proxy with provider translation, API-key rotation, and failover. | FastAPI proxy, OpenAI and Anthropic endpoints, Gemini/OpenAI/Anthropic/LiteLLM-backed providers, intelligent key rotation, load balancing, resilience library, and Docker deployment. | GitHub license metadata is not populated; provider translation and key-rotation behavior should be validated carefully before sharing credentials or using it in multi-tenant production. |
@@ -471,6 +472,27 @@ One API is a self-hosted LLM API management and redistribution gateway for expos
 - The README warns about default root credentials and regional public-service compliance, so production deployments need careful hardening and policy review.
 - API unification is centered on OpenAI-style access; teams needing deep native Claude, Gemini, Responses API, or bidirectional format conversion should validate exact compatibility.
 - Broad user, quota, channel, and UI management features make it heavier than a minimal reverse proxy.
+
+### AI Panel
+
+- GitHub: [ai-dashboad/ai-panel](https://github.com/ai-dashboad/ai-panel)
+- Website/docs: [ai.dtok.io](https://ai.dtok.io) / [docs.ai.dtok.io](https://docs.ai.dtok.io)
+- Language: Go / React
+- License: MIT
+
+AI Panel is an MIT-licensed, self-hosted AI API gateway and token relay written in Go (Kratos) with a React console. It exposes OpenAI- and Anthropic-compatible APIs with cross-protocol conversion, pools multiple upstream keys with automatic failover, and bills usage by model, group, and customer rates against prepaid balances.
+
+**Pros**
+
+- MIT licensed Go backend with a React management console, deployable with Docker.
+- OpenAI- and Anthropic-compatible endpoints, including cross-protocol conversion between the two formats.
+- Multi-key upstream pools with cooldown, health checks, and failover, plus RPM/TPM rate limits.
+- Prepaid usage billing with per-model, per-group, and per-customer rates, holding balance before each request and settling it afterwards.
+
+**Cons**
+
+- Smaller community than established gateways such as One API, New API, or LiteLLM.
+- Focused on OpenAI and Anthropic API formats; teams needing other native provider formats should check compatibility first.
 
 ### Squirrel
 
