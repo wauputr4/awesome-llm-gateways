@@ -752,6 +752,26 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
 
+#### Teapot Router
+
+- Website: <https://teapotrouter.com>
+- Language: Not applicable for the hosted service
+- Deployment: Hosted service
+- License: Proprietary service; no self-hosted edition is claimed here.
+
+Hosted, usage-billed API access to supported Claude and GPT models through Anthropic- and OpenAI-compatible interfaces.
+
+**Pros**
+
+- Public per-model pricing: <https://teapotrouter.com/api/pricing>.
+- Prepaid access starting at $3; unused paid balance can be refunded under the published policy: <https://teapotrouter.com/en/refund>.
+
+**Cons**
+
+- Requires a third-party hosted service and prepaid balance.
+- Trial credits are generally not provided; promotional credit is not refundable.
+- Compatibility and model availability should be checked for the specific client and model.
+
 <a id="choosing-a-gateway"></a>
 
 ## 🧭 Choosing a Gateway
