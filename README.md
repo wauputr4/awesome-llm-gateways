@@ -752,6 +752,25 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
 
+#### Vooqi API (伍六七API)
+
+- Website: [vooqi.xyz](https://vooqi.xyz/)
+- Docs: [vooqi.xyz/docs](https://vooqi.xyz/docs/)
+- Language: Not publicly disclosed (hosted service)
+- License: Proprietary
+
+Vooqi API provides hosted access to multiple AI model families through a unified API, with usage-based billing.
+
+**Pros**
+
+- Public setup documentation and developer API key instructions.
+- Hosted multi-model access without operating a gateway server.
+
+**Cons**
+
+- Public source code and the implementation language are not disclosed.
+- Model access, pricing, data handling, and service terms require direct review before adoption.
+
 <a id="choosing-a-gateway"></a>
 
 ## 🧭 Choosing a Gateway
