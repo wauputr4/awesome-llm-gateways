@@ -757,7 +757,7 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Website: [vooqi.xyz](https://vooqi.xyz/)
 - Docs: [vooqi.xyz/docs](https://vooqi.xyz/docs/)
 - Language: Not publicly disclosed (hosted service)
-- License: Proprietary
+- License: Not publicly specified (hosted service)
 
 Vooqi API provides hosted access to multiple AI model families through a unified API, with usage-based billing.
 
