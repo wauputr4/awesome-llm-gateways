@@ -78,6 +78,7 @@ Use this table for **first-pass filtering**. The detailed project notes below ad
 | TensorZero | [tensorzero/tensorzero](https://github.com/tensorzero/tensorzero) | Rust | Apache-2.0 | Teams that want an LLM gateway tied to observability, evaluation, optimization, and experimentation. | Rust gateway, model access layer, feedback/evaluation loop, experimentation-oriented LLMOps platform. | Broader platform than a standalone proxy; teams should confirm they want the surrounding LLMOps workflow, not only request routing. |
 | CoderPlan | [coderplan.ai](https://coderplan.ai) | — | Proprietary | Developers who want a managed LLM API gateway for Claude Code, Cursor, Codex CLI, and Gemini CLI without self-hosting. | OpenAI-compatible API, pay-per-use, Claude/GPT/Gemini/DeepSeek models, Hong Kong/Singapore edge nodes, free credits for new users. | Hosted service (not open-source); best fit for developers who want zero-config API access rather than self-hosted gateway infrastructure. |
 | FerryAPI | [ferryapi.io](https://www.ferryapi.io/) | — | Proprietary | Developers and teams that want a managed OpenAI-compatible gateway for production apps. | OpenAI-compatible API, public docs, prepaid usage-based billing, developer API key management, and lower-cost model access positioning. | Hosted service (not open-source); teams should validate pricing, provider behavior, data handling, and service terms before adoption. |
+| MartLLM | [AL-Global-Org/martllm](https://github.com/AL-Global-Org/martllm) | — | Proprietary | Agents and apps that need image, video, speech and music generation behind one key without surprise spend. | OpenAI- and Anthropic-compatible gateway over roughly 1,360 media and chat models, with a quote endpoint that returns a hard per-call ceiling. | Hosted only and prepaid with no free tier; the MIT client is public but the gateway itself is not self-hostable. |
 
 <a id="projects"></a>
 
@@ -752,6 +753,29 @@ FerryAPI is a managed OpenAI-compatible AI API gateway for production applicatio
 - Pricing, provider behavior, model availability, data handling, and service terms should be validated directly before production adoption.
 - Less suitable for teams that need Kubernetes-native deployment, private-network routing, or full infrastructure ownership.
 
+#### MartLLM
+
+- Website: [martllm.com](https://martllm.com)
+- Docs: [martllm.com/docs/quickstart](https://martllm.com/docs/quickstart)
+- Language: Not applicable for the hosted service
+- License: Proprietary (MIT client and plugin: [AL-Global-Org/martllm](https://github.com/AL-Global-Org/martllm))
+
+MartLLM is a hosted, OpenAI- and Anthropic-compatible gateway for generation rather than chat alone: image, video, speech and music models alongside 342 chat models, from vendors such as Veo, Kling and Seedance. The distinguishing feature is pricing by quote. `POST /v1/quote` returns `cost_usd` and a hard `max_cost_usd` for the next call, and the call takes that ceiling back as `max_cost`, so the bound is enforced server-side instead of trusted to a client-side estimate.
+
+**Pros**
+
+- A per-call price ceiling is worth having where media generations are expensive and variable; a batch is priced before it spends rather than after.
+- Chat models and prices are listed keylessly at `GET /v1/models`, so a price table can be built without an account.
+- Both OpenAI- and Anthropic-compatible surfaces, so existing SDKs point at it by changing the base URL.
+- MCP server and MIT Claude plugin for agent use, so coding agents reach it without bespoke glue.
+
+**Cons**
+
+- Hosted and proprietary; there is no self-hosted build to audit or run in a private network.
+- Prepaid credit only, no free tier, so evaluation costs something before the first useful call.
+- Media generation is the centre of gravity; a team that only needs chat routing has cheaper self-hosted options above.
+- Gemini's native `generateContent` shape is not served, only the OpenAI and Anthropic shapes, despite Gemini models being available.
+
 <a id="choosing-a-gateway"></a>
 
 ## 🧭 Choosing a Gateway
@@ -761,6 +785,7 @@ These are **starting points**, not final recommendations. Validate each candidat
 | If you need... | Start with |
 | --- | --- |
 | Maximum provider breadth and OpenAI-compatible routing | LiteLLM |
+| A hard per-call spend ceiling on image, video, speech or music generation | MartLLM |
 | Guardrails and app-team-friendly model routing | Portkey Gateway |
 | Lightweight Rust gateway with observability, caching, and rate limits | Helicone AI Gateway |
 | A local or hosted AI router for many coding tools and provider accounts | OmniRoute |
