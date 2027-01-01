@@ -791,6 +791,7 @@ These are **starting points**, not final recommendations. Validate each candidat
 | Gateway traffic connected to evaluation and experimentation loops | TensorZero |
 | Managed coding-tool gateway without self-hosting | CoderPlan |
 | Managed OpenAI-compatible gateway for production apps | FerryAPI |
+| Managed OpenAI/Anthropic-compatible multimodal gateway (304 models, 40 providers) + remote OAuth 2.1 MCP | [Veselo AI](https://veselo.ai/en/) |
 
 <a id="evaluation-criteria"></a>
 
